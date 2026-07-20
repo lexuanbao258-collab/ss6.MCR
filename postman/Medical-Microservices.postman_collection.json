@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Medical Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Tạo bệnh nhân",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"dateOfBirth\": \"2000-05-20\",\n  \"gender\": \"Nam\",\n  \"phoneNumber\": \"0987654321\",\n  \"address\": \"Hà Nội\",\n  \"medicalHistory\": \"Dị ứng Penicillin\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/patients",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "patients"]
+        }
+      }
+    },
+    {
+      "name": "Danh sách bác sĩ",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/doctors",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "doctors"]
+        }
+      }
+    },
+    {
+      "name": "Tạo lịch khám",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": 1,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2030-08-01T09:30:00\",\n  \"reason\": \"Khám đau đầu kéo dài\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/appointments",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "appointments"]
+        }
+      }
+    }
+  ]
+}
